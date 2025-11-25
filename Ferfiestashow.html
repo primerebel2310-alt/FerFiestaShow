@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FerFiesta Show — Animación y Hora Loca</title>
+  <meta name="description" content="FerFiesta Show - Animación para eventos infantiles, hora loca y más. Energía, color y diversión para tu fiesta." />
+  <meta name="theme-color" content="#0f172a" />
+  <!-- Google font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- ====== Estilos: CSS en línea para copiar fácil ====== -->
+  <style>
+    :root{
+      --bg:#05060a;
+      --card:#0b0d12;
+      --neon-pink:#ff2d95;
+      --neon-green:#00ffa3;
+      --neon-yellow:#ffd400;
+      --neon-blue:#00d1ff;
+      --glass: rgba(255,255,255,0.03);
+      --max-width:1100px;
+    }
+    /* Reset ligero */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,#02030a 0%, #081026 100%);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding-bottom:40px;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{
+      max-width:var(--max-width);
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Header */
+    header{
+      padding:22px 0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo{
+      width:180px;height:180px;border-radius:20px;
+      background:linear-gradient(135deg,var(--neon-pink), var(--neon-blue));
+      box-shadow: 0 6px 24px rgba(0,0,0,0.6), 0 0 18px rgba(255,45,149,0.18);
+      display:flex;align-items:center;justify-content:center;font-weight:700;
+      color:#03030a;font-size:120px;
+    }
+    .brand h1{font-size:20px;letter-spacing:0.4px}
+    .brand p{font-size:12px;opacity:0.8;margin-top:2px}
+
+    /* Nav */
+    nav{display:flex;gap:12px;align-items:center}
+    .btn{
+      background: linear-gradient(90deg,var(--neon-pink), var(--neon-green));
+      color:#05060a;padding:10px 14px;border-radius:10px;font-weight:600;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+    .ghost{
+      padding:8px 12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);
+      font-weight:600
+    }
+
+    /* Hero */
+    .hero{
+      margin-top:10px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.008));
+      border-radius:16px;
+      padding:28px;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:24px;
+      align-items:center;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.02);
+    }
+    .hero .title h2{
+      font-size:30px;
+      margin-bottom:8px;
+      background: linear-gradient(90deg,var(--neon-pink),var(--neon-yellow));
+      -webkit-background-clip:text;
+      background-clip:text;color:transparent;
+    }
+    .hero p{opacity:0.9;margin-bottom:16px}
+    .hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .highlight{
+      display:inline-block;padding:6px 10px;border-radius:8px;background:linear-gradient(90deg,var(--neon-green),var(--neon-blue));font-weight:700;color:#021019;
+    }
+    .hero .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:18px;border-radius:12px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    /* Servicios */
+    .section{margin-top:26px}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:16px;
+      margin-top:14px;
+    }
+    .service{
+      background:var(--card);
+      padding:16px;border-radius:12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+      transition: transform .22s ease, box-shadow .22s ease;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .service:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,0,0,0.6)}
+    .service h3{margin-bottom:8px;color:var(--neon-pink)}
+    .service p{font-size:14px;opacity:0.9}
+
+    /* Galería */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(4,1fr);
+      gap:10px;margin-top:12px;
+    }
+    .photo{
+      background:linear-gradient(135deg,var(--neon-blue),var(--neon-green));
+      border-radius:10px;padding:36px; height:320px; display:flex;align-items:center;justify-content:center;
+      color:#01060a;font-weight:700; font-size:14px; text-align:center;
+    }
+
+    /* Testimonios / Contacto */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+    .testimony{background:var(--glass);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .quote{font-size:14px;opacity:0.95}
+    .author{font-weight:700;margin-top:10px;color:var(--neon-yellow)}
+
+    /* Contacto */
+    form{display:flex;flex-direction:column;gap:8px}
+    input,textarea,select{
+      background:transparent;border:1px solid rgba(255,255,255,0.07);padding:12px;border-radius:10px;color:inherit;outline:none
+    }
+    input:focus,textarea:focus{box-shadow:0 6px 18px rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.10)}
+    .whatsapp-btn{
+      display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,var(--neon-green),var(--neon-pink));
+      color:#001517;font-weight:800;
+    }
+
+    footer{margin-top:28px;padding:18px;text-align:center;color:rgba(255,255,255,0.6)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns: repeat(2,1fr)}
+      .gallery{grid-template-columns: repeat(2,1fr)}
+      .two-col{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+      .brand h1{font-size:18px}
+      .logo{width:56px;height:56px}
+      .grid{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+    }
+
+    /* small neon accent animation */
+    .neon-spark{
+      display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--neon-pink),var(--neon-blue));
+      box-shadow: 0 6px 24px rgba(0,0,0,0.5), 0 0 18px rgba(0,209,255,0.14);
+      color:#04060a;font-weight:800;font-size:12px;
+      animation: pop 2.6s ease-in-out infinite;
+    }
+    @keyframes pop{
+      0%{transform:translateY(0)}
+      40%{transform:translateY(-6px) scale(1.02)}
+      100%{transform:translateY(0)}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="brand" aria-label="FerFiesta Show">
+         <img class="logo" src="logo.png" alt="Logo del Show">
+        <div>
+          <h1>FerFiesta Show</h1>
+          <p>Animación para eventos infantiles · Hora Loca · Shows</p>
+        </div>
+      </div>
+
+      <nav aria-label="Navegación principal">
+        <!-- Replace href # with anchors if you want single-page navigation -->
+        <a class="ghost" href="#servicios">Servicios</a>
+        <a class="ghost" href="#galeria">Galería</a>
+        <a class="ghost" href="#contacto">Contacto</a>
+        <!-- WhatsApp: change number below -->
+        <a id="waTop" class="btn" href="https://wa.me/51957682359" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+          📲 Reservar por WhatsApp
+        </a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" role="region" aria-label="Introducción FerFiesta Show">
+      <div class="title">
+        <h2>¡Llevamos la diversión a otro nivel!</h2>
+        <p><span class="highlight">FerFiesta Show</span> — brindamos servicio de animación para todo tipo de evento infantil, hora loca y mucho más. Coreografías, personajes, animadores, batucada y energía garantizada.</p>
+
+        <div class="actions">
+          <a class="whatsapp-btn" href="https://wa.me/51957682359" target="_blank" rel="noopener">
+            🟢 Enviar WhatsApp
+          </a>
+          <a class="ghost" href="#galeria">Ver Galería</a>
+          <a class="ghost" href="#contacto">Pedir Cotización</a>
+        </div>
+
+        <div style="margin-top:14px">
+          <span class="neon-spark" aria-hidden="true">Hora Loca · Personajes · Shows</span>
+        </div>
+      </div>
+
+      <div class="card" aria-hidden="false">
+        <!-- Aquí podrías agregar un video real o slider; uso placeholder -->
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="background:linear-gradient(135deg,var(--neon-pink),var(--neon-yellow));padding:12px;border-radius:10px;color:#03030a;font-weight:800;text-align:center">
+            Reserva rápida: Paquete básico desde S/ 450*
+          </div>
+          <div style="margin-top:10px;font-size:14px;opacity:0.95">
+            Paquetes disponibles: Mini (animadora + accesorios), Completo (Animadora + material + música), Exclusivo (show temático y batucada).
+          </div>
+          <ul style="margin-top:12px;font-size:14px;line-height:1.6;opacity:0.95">
+            <li>Presentación de 45 a 60 min (variable según lugar)</li>
+            <li>Animación personalizada para el tema de tu fiesta</li>
+            <li>Montaje y desmontaje rápido</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="section" role="region" aria-label="Servicios">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <h2>Servicios</h2>
+        <p style="opacity:0.8">Diversión garantizada para niños y adultos</p>
+      </div>
+
+      <div class="grid" role="list">
+        <article class="service" role="listitem" aria-label="Hora Loca">
+          <h3>Hora Loca</h3>
+          <p>Show con disfraces, coreografías, animadores profesionales, espuma, cañones de confeti y mucho ritmo.</p>
+        </article>
+
+        <article class="service" role="listitem" aria-label="Animación infantil">
+          <h3>Animación Infantil</h3>
+          <p>Personajes, juegos, dinámicas, magos y actividades adaptadas a cada edad.</p>
+        </article>
+
+        <article class="service" role="listitem" aria-label="Batucada y tambores">
+          <h3>Batucada</h3>
+          <p>Ritmo y color para abrir pista: tambores, percusión y animación en vivo.</p>
+        </article>
+
+        <article class="service" role="listitem" aria-label="Shows temáticos">
+          <h3>Shows Temáticos</h3>
+          <p>Shows personalizados por temática: superheroes, princesas, carnaval, hawaiano, etc.</p>
+        </article>
+
+        <article class="service" role="listitem" aria-label="Personajes y zancos">
+          <h3>Personajes y Zancos</h3>
+          <p>Personajes interactivos y artistas en zancos para impresionar a los invitados.</p>
+        </article>
+
+        <article class="service" role="listitem" aria-label="Paquetes corporativos">
+          <h3>Eventos Corporativos</h3>
+          <p>Animación para lanzamientos, actividades de team building y eventos empresariales familiares.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Galería -->
+    <section id="galeria" class="section" role="region" aria-label="Galería">
+      <h2>Galería</h2>
+      <p style="opacity:0.8">Algunos momentos de nuestras presentaciones </p>
+
+      <div class="gallery" aria-live="polite">
+    <img class="photo" src="animadores.jpg" alt="Animadores FerFiesta Show">
+    <img class="photo" src="horaloca.jpg" alt="Hora Loca FerFiesta">
+    <img class="photo" src="batucada.jpg" alt="Batucada en evento">
+    <img class="photo" src="personajes.jpg" alt="Personajes para fiestas">
+</div>
+      <p style="margin-top:10px;font-size:13px;opacity:0.75">
+    </section>
+
+    <!-- Testimonios y Contacto -->
+    <section class="section" id="contacto" role="region" aria-label="Contacto y testimonios">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <h2>Contacto</h2>
+        <p style="opacity:0.8">Pide una cotización sin compromiso</p>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="testimony">
+            <div class="quote">"¡Los niños no pararon de bailar! Contratamos FerFiesta para el cumpleaños de Martina y superaron las expectativas."</div>
+            <div class="author">— Ana, mamá feliz</div>
+          </div>
+
+          <div class="testimony" style="margin-top:10px">
+            <div class="quote">"Profesionales, puntuales y mucha energía. Recomendados para eventos corporativos y familiares."</div>
+            <div class="author">— Empresas S.A.</div>
+          </div>
+        </div>
+
+        <div>
+          <!-- Formulario de contacto: por seguridad el action está vacío; puedes integrarlo con Formspree, Netlify Forms o tu backend -->
+          <form id="contactForm" onsubmit="submitForm(event)" aria-label="Formulario de contacto">
+            <input type="text" id="name" name="name" placeholder="Nombre completo" required />
+            <input type="tel" id="phone" name="phone" placeholder="Teléfono / WhatsApp" required />
+            <input type="email" id="email" name="email" placeholder="Correo (opcional)" />
+            <select id="service" name="service" aria-label="Servicio deseado">
+              <option value="Hora Loca">Hora Loca</option>
+              <option value="Animación Infantil">Animación Infantil</option>
+              <option value="Batucada">Batucada</option>
+              <option value="Show Temático">Show Temático</option>
+              <option value="Otro">Otro</option>
+            </select>
+            <textarea id="message" name="message" placeholder="Detalles (fecha, hora, lugar, invitados)"></textarea>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:6px">
+              <button type="submit" class="btn">Enviar solicitud</button>
+              <!-- Actualiza el número WA: sustituye 51999999999 por tu número (código país + número sin + ni 0) -->
+              <a id="waBottom" class="whatsapp-btn" href="https://wa.me/51957682359" target="_blank" rel="noopener" aria-label="WhatsApp rápido">
+                📲 Whatsapp
+              </a>
+            </div>
+            <p style="margin-top:8px;font-size:13px;opacity:0.75">También puedes escribir directamente a nuestro WhatsApp.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer role="contentinfo">
+      <div style="display:flex;align-items:center;justify-content:center;gap:8px">
+        <small>© <strong>FerFiesta Show</strong> · Animación para eventos · Lima, Perú · Teléfono: 957-682-359</small>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ====== JavaScript: interactividad básica ====== -->
+  <script>
+    // Reemplaza los números de ejemplo por tu número real (sin espacios).
+    // Ejemplo Perú: 51 + 999888777 -> 51957682359
+    const WA_NUMBER = "51957682359"; // <--- cambia aquí por tu número real
+    document.getElementById('waTop').href = 'https://wa.me/' + WA_NUMBER;
+    document.getElementById('waBottom').href = 'https://wa.me/' + WA_NUMBER;
+
+    // Form submit: por ahora abre WhatsApp con mensaje rápido. Puedes conectar a backend si tienes.
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value;
+      const message = document.getElementById('message').value.trim();
+      const text = encodeURIComponent(
+        `Hola FerFiesta!%0A*Solicitud de cotización*%0ANombre: ${name}%0AWhatsApp: ${phone}%0AServicio: ${service}%0ADetalles: ${message}`
+      );
+      // abrir WhatsApp con el mensaje
+      window.open('https://wa.me/' + WA_NUMBER + '?text=' + text, '_blank', 'noopener');
+    }
+  </script>
+</body>
+</html>
